@@ -8,4 +8,4 @@
 
 # Release
 
-- [ ] First release: set `version`, then tag it (see the `eudoxys-package` skill)
+- [x] First release, 26.12.0

@@ -21,7 +21,7 @@ run the validation:
 
 ### Results
 
-Run on 2026-12-28, version 0.0.0:
+Run on 2026-12-28, version 26.12.0:
 
 | Atom | Energy (hartree) | Reference (hartree) | Error (hartree) | Source |
 | ---- | ---------------- | ------------------- | --------------- | ------ |
