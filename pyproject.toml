@@ -2,6 +2,9 @@
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools.packages.find]
+include = ["hartree_fock*"] # `skills` is not a package
+
 [tool.setuptools.package-data]
 hartree_fock = ["*.py"]
 
@@ -13,6 +16,8 @@ name = "hartree_fock"
 version = "0.0.0" # 0.0.0 = unreleased
 description = "Numerical Hartree-Fock solver and teaching notebook for atoms"
 authors = [
+    {name = "Paul S. Bagus"},
+    {name = "Jeffry V. Mallow"},
     {name = "David P. Chassin", email = "dchassin@eudoxys.com"},
     ]
 maintainers = [

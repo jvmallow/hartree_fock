@@ -10,6 +10,7 @@ on:
       - "!hartree_fock/_review/**"
       - "!hartree_fock/_validate/**"
       - "!**/*.md"
+      - "skills/**" # after the md exclusion: the skill examples are tested
       - "requirements.txt"
       - "pyproject.toml"
       - ".github/workflows/validate.yaml"

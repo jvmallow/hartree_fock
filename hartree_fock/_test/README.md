@@ -26,4 +26,5 @@ Test files
 - `test_solver.py`: the carbon results in Tables II to IV of the paper, the
   invariants for H to Ar, and the error handling
 - `test_cli.py`: the `solve` command and its errors
+- `test_skill.py`: runs the examples in the AI skill and compares their output
 - `test_notebook.py`: runs all cells of the notebook

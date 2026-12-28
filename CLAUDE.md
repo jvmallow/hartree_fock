@@ -18,6 +18,8 @@ energy. The method is that of Bagus and Mallow (2026).
 
 ## Where things are
 
+- `skills/hartree-fock/SKILL.md`: how to use the package. Its examples are
+  tested.
 - `MANIFEST.md`: map of every file, a task index, and what not to read.
   Read it first instead of listing folders.
 
@@ -72,7 +74,7 @@ All tests are fast. They need no network and no credentials.
 ## Working rules
 
 - Do not commit `docs/`, `htmlcov/`, or `__marimo__/`.
-- When a public API changes, update its docstring, the package docstring, and
-  `README.md` in the same PR.
+- When a public API changes, update its docstring, the package docstring,
+  `README.md`, and `skills/hartree-fock/SKILL.md` in the same PR.
 - Update `MANIFEST.md` when adding, moving, or deleting files.
 - The conventional small test case is carbon: `solve_hf(6, "1s2 2s2 2p2", "3P")`.

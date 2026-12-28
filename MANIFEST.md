@@ -15,7 +15,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 - Change the solver: `hartree_fock/notebook.py`; test in `hartree_fock/_test/test_solver.py`; run `hartree_fock/_validate/validate_energies.py` and update its `README.md`
 - Add a term: `P_TERMS` or `SS_TERMS`, and `energy_functional`, in `hartree_fock/notebook.py`
 - Change the notebook text or plots: the `@app.cell` blocks at the end of `hartree_fock/notebook.py`
-- Add a CLI option: `hartree_fock/cli.py`, `hartree_fock/__init__.py` Syntax section
+- Add a CLI option: `hartree_fock/cli.py`, `hartree_fock/__init__.py` Syntax section, `skills/hartree-fock/SKILL.md`
 - Release: `pyproject.toml` version; see the eudoxys-package skill checklist
 
 ## Package
@@ -34,6 +34,12 @@ Update this file in the same PR that adds, moves, or deletes a file.
 | `hartree_fock/_test/test_*.py` | tests | fast |
 | `hartree_fock/_validate/README.md` | validation method and results | |
 | `hartree_fock/_validate/validate_energies.py` | comparison with published energies | run by hand |
+
+## AI skill
+
+| Path | Purpose | Notes |
+|---|---|---|
+| `skills/hartree-fock/SKILL.md` | instructions for AI agents that use the package | examples tested by `_test/test_skill.py` |
 
 ## Repository
 
