@@ -64,7 +64,8 @@ What is not promised
   - The method is nonrelativistic. It does not include the Dirac-Fock equations.
 
   - Term energies are available only for one open $p$ shell and for two open $s$
-    shells ($^3S$). Other open shells use the average energy.
+    shells ($^3S$). For other open shells, a term raises `ValueError`. Use no
+    term to get the average energy.
 
   - The two-configuration option includes only $2s^2 \rightarrow 2p^2$, for atoms
     with no shell above $n=2$.

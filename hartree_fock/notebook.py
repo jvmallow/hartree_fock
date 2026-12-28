@@ -196,8 +196,11 @@ def three_j_squared(a, k, b):
 def energy_functional(shells, term=None):
     """Make the energy functional of one configuration and LS term.
 
-    With term=None, or for open shells that have no entry in the term tables,
-    the result is the average energy of the configuration.
+    With term=None, the result is the average energy of the configuration. The
+    function raises ValueError if it cannot calculate the energy of the term.
+
+    For one open p shell with 2 to 4 electrons, the term is that of the p shell.
+    If there are other open shells, their coupling to it uses the average.
     """
     fn = Functional(q=[s.q for s in shells])
     for i, a in enumerate(shells):
@@ -230,6 +233,17 @@ def energy_functional(shells, term=None):
         if term not in SS_TERMS:
             raise ValueError(f"Term {term} is not in {sorted(SS_TERMS)}.")
         fn.G[open_s[0], open_s[1], 0] += SS_TERMS[term]
+    else:
+        # Full shells, or one electron or one hole: there is only one term.
+        partial = [s for s in shells if 0 < s.q < s.capacity]
+        if len(partial) > 1 or any(s.q not in (1, s.capacity - 1) for s in partial):
+            raise ValueError(
+                f"Term {term} is not available for this configuration. "
+                "Use no term to get the average energy."
+            )
+        only = f"2{L_LETTERS[partial[0].l].upper()}" if partial else "1S"
+        if term != only:
+            raise ValueError(f"Term {term} is not possible. The only term is {only}.")
     return fn
 
 
@@ -565,8 +579,12 @@ def solve_hf(
 
     The result is an HFResult object. The function raises HFError if the
     iterations do not converge or if an orbital has the wrong number of nodes.
+    It raises ValueError if an argument is not valid or if the term energy is not
+    available for the configuration.
     """
     shells = parse_configuration(configuration)
+    if Z < 1:
+        raise ValueError("Z must be 1 or more.")
     if not 0 < mixing <= 1:
         raise ValueError("mixing must be more than 0 and not more than 1.")
     base, second, coupling, pair = None, None, 0.0, None
@@ -1022,9 +1040,8 @@ def _():
 
     Select an atom. To calculate an ion or an excited state, change the configuration
     and the term. Clear the term to get the average energy of the configuration.
-    The term has an effect for one open $p$ shell or for two open $s$ shells
-    ($^3S$ only). Other open
-    shells use the average energy.
+    Term energies are available for one open $p$ shell and for two open $s$ shells
+    ($^3S$ only). For other open shells, clear the term.
     """)
     return
 

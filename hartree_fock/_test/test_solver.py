@@ -65,7 +65,12 @@ def test_bad_configuration(text):
         parse_configuration(text)
 
 @pytest.mark.parametrize("args,options",(
+    ((0,"1s1"),{}),
     ((6,"1s2 2s2 2p2","4S"),{}),
+    ((10,"1s2 2s2 2p6","3P"),{}),
+    ((5,"1s2 2s2 2p1","2D"),{}),
+    ((4,"1s2 2s1 2p1","3P"),{}),
+    ((2,"1s1 2s1","1S"),{}),
     ((6,"1s2 2s2 2p2","3P"),{"mixing":0}),
     ((6,"1s2 2s2 2p2","3P"),{"sigma":[1]}),
     ((8,"1s2 2s2 2p4","3P"),{"second_configuration":True}),
