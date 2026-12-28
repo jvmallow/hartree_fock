@@ -45,6 +45,16 @@ and `coverage-report` artifact of the Validation workflow). The report for
 `main` is published at https://www.jvmallow.org/hartree_fock/coverage/ and feeds
 the Coverage badge above.
 
+# AI skill
+
+[`skills/hartree-fock`](skills/hartree-fock/SKILL.md) contains instructions for
+AI agents that use this package. For Claude Code, copy the folder into
+`~/.claude/skills/`, or into `.claude/skills/` for one project.
+
+# Authors
+
+Paul S. Bagus, Jeffry V. Mallow, and David P. Chassin
+
 # Examples
 
 ## Notebook
