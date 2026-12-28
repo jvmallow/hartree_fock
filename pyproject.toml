@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+hartree_fock = ["*.py"]
+
+[tool.setuptools.dynamic]
+dependencies = {file=["requirements.txt"]}
+
+[project]
+name = "hartree_fock"
+version = "0.0.0" # 0.0.0 = unreleased
+description = "Numerical Hartree-Fock solver and teaching notebook for atoms"
+authors = [
+    {name = "David P. Chassin", email = "dchassin@eudoxys.com"},
+    ]
+maintainers = [
+    {name = "David P. Chassin", email = "dchassin@eudoxys.com"},
+    ]
+readme = "README.md"
+requires-python = "== 3.12.*" # must match the CI python version
+keywords = ["hartree-fock","atomic-structure","physics-education","marimo","python"]
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Physics",
+    ]
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/jvmallow/hartree_fock"
+Documentation = "https://www.jvmallow.org/hartree_fock"
+Repository = "https://github.com/jvmallow/hartree_fock.git"
+Issues = "https://github.com/jvmallow/hartree_fock/issues"
+
+[project.scripts]
+hartree_fock = "hartree_fock.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["hartree_fock/_test"]
+
+# Test coverage (CI runs `pytest --cov`; needs pytest-cov)
+[tool.coverage.run]
+source_pkgs = ["hartree_fock"]
+omit = ["*/hartree_fock/_test/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.paths]
+# CI installs non-editable: report site-packages files as the source tree
+source = ["hartree_fock/","*/site-packages/hartree_fock/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+precision = 1

@@ -1,0 +1,5 @@
+# third-party packages (unpinned unless a pin is needed)
+marimo
+matplotlib
+numpy
+scipy
