@@ -13,7 +13,7 @@ dependencies = {file=["requirements.txt"]}
 
 [project]
 name = "hartree_fock"
-version = "0.0.0" # 0.0.0 = unreleased
+version = "26.12.0" # YEAR.MONTH.SEQUENCE, same as the release tag
 description = "Numerical Hartree-Fock solver and teaching notebook for atoms"
 authors = [
     {name = "Paul S. Bagus"},
